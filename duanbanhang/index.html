@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ăn Vặt Giá Rẻ | Khách hàng</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="customer-home">
+    <header class="site-header">
+        <div class="brand-group">
+            <img class="logo" src="logo.svg" alt="Ăn Vặt Giá Rẻ logo">
+            <a class="brand" href="index.html">Ăn Vặt Giá Rẻ</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+        <nav class="header-nav">
+            <a href="index.html">Trang chủ</a>
+            <a href="account.html">Tài khoản</a>
+            <a href="order-tracking.html">Đơn hàng</a>
+        </nav>
+        <div class="search-box">
+            <input id="searchInput" type="text" placeholder="Tìm đồ ăn vặt..." oninput="searchProducts()">
+        </div>
+        <div class="header-actions">
+            <span class="user-greeting" id="userGreeting">Xin chào, khách</span>
+            <button class="cart-info" onclick="openCart()">
+                <span>🛒</span>
+                <span id="cartCount">0</span>
+            </button>
+            <button class="auth-link" onclick="window.location.href='account.html'">Tài khoản</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Đồ ăn vặt siêu ngon</h1>
+            <p>Giao nhanh trong 30 phút. Mua 2 tặng 1, freeship nội thành.</p>
+        </div>
+        <button onclick="showAllCategories()">Xem tất cả</button>
+    </section>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-title">
+                    <div>
+                        <h3>Danh mục</h3>
+                        <p>Chọn nhanh, mua ngay.</p>
+                    </div>
+                    <button class="sidebar-close" id="sidebarClose" aria-label="Đóng menu">✕</button>
+                </div>
+            </div>
+            <div class="category-menu" id="categoryButtons"></div>
+            <div class="sidebar-account">
+                <h4>Tài khoản</h4>
+                <button class="sidebar-item account-item" onclick="window.location.href='account.html'">
+                    <span>👤</span>
+                    <span>Thông tin cá nhân</span>
+                </button>
+                <button class="sidebar-item account-item" onclick="window.location.href='order-tracking.html'">
+                    <span>📦</span>
+                    <span>Đơn hàng của tôi</span>
+                </button>
+                <button class="sidebar-item account-item" onclick="window.location.href='account.html'">
+                    <span>❤️</span>
+                    <span>Sản phẩm yêu thích</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="banner">🔥 Khuyến mãi hôm nay: Mua 2 tặng 1 + freeship nội thành</div>
+            <section class="featured-section">
+                <div class="section-title">
+                    <h2>Sản phẩm nổi bật</h2>
+                    <p>Đồ ăn vặt được chọn lọc để khách hàng vào là mua ngay.</p>
+                </div>
+                <div class="products" id="productList"></div>
+            </section>
+            <section class="combo-section">
+                <div class="section-title">
+                    <h2>Combo bán chạy</h2>
+                    <p>Combo giá tốt 39k & 59k - mua nhanh, ăn đã.</p>
+                </div>
+                <div class="combo-grid" id="comboSection"></div>
+            </section>
+        </main>
+    </div>
+
+    <section class="shop-info">
+        <div class="shop-details">
+            <h2>Ăn Vặt Giá Rẻ</h2>
+            <p><strong>Hotline:</strong> <a href="tel:0774182263">0774182263</a></p>
+            <p><strong>Địa chỉ:</strong> 75 Trần Vĩnh Kiết, An Bình, Ninh Kiều, Cần Thơ, Việt Nam</p>
+        </div>
+        <div class="quick-links">
+            <h3>Truy cập nhanh</h3>
+            <ul>
+                <li><a href="#productList">Sản phẩm bán chạy</a></li>
+                <li><a href="#productList">Sản phẩm mới ra mắt</a></li>
+                <li><a href="#cartModal">Giỏ hàng</a></li>
+                <li><a href="https://www.facebook.com/muasamonline1602/" target="_blank" rel="noreferrer">Theo dõi Facebook của chúng tôi</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <div id="cartModal" class="cart-modal hidden">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Giỏ hàng</h2>
+                <button onclick="closeCart()">✕</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+                <span>Tổng:</span>
+                <strong id="cartTotal">0đ</strong>
+            </div>
+            <button class="checkout-button" onclick="goToCheckout()">Thanh toán</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

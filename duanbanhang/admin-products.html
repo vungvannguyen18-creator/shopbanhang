@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm | Ăn Vặt Giá Rẻ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+    <div class="admin-layout" id="adminLayout">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <img class="sidebar-logo" src="logo.svg" alt="Logo">
+                <div class="sidebar-title">
+                    <strong>Ăn Vặt</strong>
+                    <span>Giá Rẻ</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu" id="sidebarMenu">
+                <a href="admin.html" class="sidebar-item" data-page="dashboard">
+                    <span class="sidebar-icon">🏠</span>
+                    <span class="sidebar-text">Dashboard</span>
+                </a>
+                <a href="admin-products.html" class="sidebar-item active" data-page="products">
+                    <span class="sidebar-icon">📦</span>
+                    <span class="sidebar-text">Sản phẩm</span>
+                </a>
+                <a href="admin-orders.html" class="sidebar-item" data-page="orders">
+                    <span class="sidebar-icon">🛒</span>
+                    <span class="sidebar-text">Đơn hàng</span>
+                    <span class="menu-badge" id="orderBadge">5</span>
+                </a>
+                <a href="admin-customers.html" class="sidebar-item" data-page="customers">
+                    <span class="sidebar-icon">👤</span>
+                    <span class="sidebar-text">Khách hàng</span>
+                </a>
+                <a href="admin-statistics.html" class="sidebar-item" data-page="statistics">
+                    <span class="sidebar-icon">📊</span>
+                    <span class="sidebar-text">Thống kê</span>
+                </a>
+                <a href="admin-settings.html" class="sidebar-item" data-page="settings">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span class="sidebar-text">Cài đặt</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="collapse-btn" id="toggleSidebar">
+                    <span>⟨</span>
+                    <span>Thu gọn</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <div class="topbar-search">
+                        <span>🔍</span>
+                        <input id="adminSearch" type="text" placeholder="Tìm kiếm..." />
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-icon">
+                        <span>🔔</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="profile-block" id="profileBlock">
+                        <img class="avatar" src="logo.svg" alt="Admin">
+                        <div class="profile-info">
+                            <strong>Quản lý</strong>
+                            <small>admin@shop.com</small>
+                        </div>
+                        <button class="profile-toggle" id="profileToggle">▾</button>
+                        <div class="profile-dropdown hidden" id="profileDropdown">
+                            <button type="button" onclick="toggleProfileMenu();">Hồ sơ</button>
+                            <button type="button" onclick="logout();">Đăng xuất</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="admin-content">
+                <div id="productsPage" class="admin-page-section active">
+                    <div class="content-header">
+                        <div>
+                            <h1>Sản phẩm</h1>
+                            <p>Thêm, sửa và quản lý sản phẩm dễ dàng.</p>
+                        </div>
+                        <button class="primary-button" onclick="openProductModal();">+ Thêm sản phẩm</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Hình</th>
+                                    <th>Tên</th>
+                                    <th>Giá</th>
+                                    <th>Danh mục</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm sản phẩm</h3>
+                <button class="close-modal" onclick="closeProductModal()">✕</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productName">Tên sản phẩm</label>
+                    <input type="text" id="productName" placeholder="Nhập tên sản phẩm">
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Danh mục</label>
+                    <input type="text" id="productCategory" placeholder="Nhập danh mục">
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Giá</label>
+                    <input type="number" id="productPrice" placeholder="Nhập giá sản phẩm">
+                </div>
+                <div class="form-group">
+                    <label for="productImageFile">Tải ảnh từ máy</label>
+                    <input type="file" id="productImageFile" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="productImage">URL hình ảnh / upload từ máy</label>
+                    <input type="text" id="productImage" placeholder="Nhập URL ảnh hoặc chọn file">
+                </div>
+                <div class="form-group">
+                    <label>Xem trước ảnh</label>
+                    <img id="productImagePreview" class="image-preview hidden" alt="Xem trước ảnh sản phẩm">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Mô tả</label>
+                    <textarea id="productDescription" rows="3" placeholder="Nhập mô tả"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" onclick="closeProductModal()">Hủy</button>
+                    <button type="submit" class="primary-button">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>

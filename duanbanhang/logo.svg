@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb347" />
+      <stop offset="100%" stop-color="#ffcc33" />
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="110" fill="#fff7e5" stroke="#ff9c2c" stroke-width="12" />
+  <circle cx="120" cy="120" r="90" fill="#fff3d6" />
+  <path d="M65 145 C75 180 105 190 120 190 C135 190 165 180 175 145 Z" fill="#ffb347" />
+  <path d="M77 145 C90 160 110 165 120 165 C130 165 150 160 163 145" fill="#ffcb7f" />
+  <circle cx="100" cy="110" r="8" fill="#572d1a" />
+  <circle cx="140" cy="110" r="8" fill="#572d1a" />
+  <path d="M100 130 Q120 145 140 130" stroke="#572d1a" stroke-width="6" fill="none" stroke-linecap="round" />
+  <path d="M85 75 L95 60 L108 80" stroke="#7a3b08" stroke-width="8" fill="none" stroke-linecap="round" />
+  <path d="M155 65 L145 50 L132 70" stroke="#7a3b08" stroke-width="8" fill="none" stroke-linecap="round" />
+  <circle cx="80" cy="70" r="10" fill="#ff9c2c" />
+  <circle cx="170" cy="70" r="10" fill="#ff9c2c" />
+  <text x="120" y="46" text-anchor="middle" font-size="20" font-weight="700" fill="#d43f0b" font-family="Arial, sans-serif">ĂN VẶT</text>
+  <text x="120" y="70" text-anchor="middle" font-size="14" fill="#7a3b08" font-family="Arial, sans-serif">GIÁ RẺ</text>
+</svg>

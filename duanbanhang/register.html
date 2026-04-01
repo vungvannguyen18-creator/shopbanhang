@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký khách hàng | Ăn Vặt Giá Rẻ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <img class="logo" src="logo.svg" alt="Ăn Vặt Giá Rẻ logo">
+        <div class="brand">Ăn Vặt Giá Rẻ</div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card">
+            <h1>Đăng ký khách hàng</h1>
+            <p>Đăng ký tài khoản để mua đồ ăn vặt và quản lý đơn hàng.</p>
+            <form id="registerForm">
+                <label for="name">Tên</label>
+                <input id="name" type="text" placeholder="Họ và tên" required>
+
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="email@shop.com" required>
+
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" type="tel" placeholder="0774182263" required>
+
+                <label for="password">Mật khẩu</label>
+                <input id="password" type="password" placeholder="Mật khẩu" required>
+
+                <label for="confirmPassword">Xác nhận mật khẩu</label>
+                <input id="confirmPassword" type="password" placeholder="Xác nhận mật khẩu" required>
+
+                <button type="submit">Đăng ký</button>
+                <p id="registerError" class="error-text"></p>
+                <p id="registerSuccess" class="success-text"></p>
+            </form>
+            <div class="auth-hint">
+                Đã có tài khoản? <a href="customer-login.html">Đăng nhập</a><br>
+                <a href="login.html">‹ Trở lại trang chọn đăng nhập</a>
+            </div>
+        </div>
+    </main>
+
+    <section class="shop-info">
+        <div class="shop-details">
+            <h2>Ăn Vặt Giá Rẻ</h2>
+            <p><strong>Hotline:</strong> <a href="tel:0774182263">0774182263</a></p>
+            <p><strong>Địa chỉ:</strong> 75 Trần Vĩnh Kiết, An Bình, Ninh Kiều, Cần Thơ, Việt Nam</p>
+        </div>
+        <div class="quick-links">
+            <h3>Truy cập nhanh</h3>
+            <ul>
+                <li><a href="index.html#productList">Sản phẩm bán chạy</a></li>
+                <li><a href="index.html#productList">Sản phẩm mới ra mắt</a></li>
+                <li><a href="index.html#cartModal">Giỏ hàng</a></li>
+                <li><a href="https://www.facebook.com/muasamonline1602/" target="_blank" rel="noreferrer">Theo dõi Facebook của chúng tôi</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

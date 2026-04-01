@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khách hàng | Ăn Vặt Giá Rẻ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+    <div class="admin-layout" id="adminLayout">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <img class="sidebar-logo" src="logo.svg" alt="Logo">
+                <div class="sidebar-title">
+                    <strong>Ăn Vặt</strong>
+                    <span>Giá Rẻ</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu" id="sidebarMenu">
+                <a href="admin.html" class="sidebar-item" data-page="dashboard">
+                    <span class="sidebar-icon">🏠</span>
+                    <span class="sidebar-text">Dashboard</span>
+                </a>
+                <a href="admin-products.html" class="sidebar-item" data-page="products">
+                    <span class="sidebar-icon">📦</span>
+                    <span class="sidebar-text">Sản phẩm</span>
+                </a>
+                <a href="admin-orders.html" class="sidebar-item" data-page="orders">
+                    <span class="sidebar-icon">🛒</span>
+                    <span class="sidebar-text">Đơn hàng</span>
+                    <span class="menu-badge" id="orderBadge">5</span>
+                </a>
+                <a href="admin-customers.html" class="sidebar-item active" data-page="customers">
+                    <span class="sidebar-icon">👤</span>
+                    <span class="sidebar-text">Khách hàng</span>
+                </a>
+                <a href="admin-statistics.html" class="sidebar-item" data-page="statistics">
+                    <span class="sidebar-icon">📊</span>
+                    <span class="sidebar-text">Thống kê</span>
+                </a>
+                <a href="admin-settings.html" class="sidebar-item" data-page="settings">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span class="sidebar-text">Cài đặt</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="collapse-btn" id="toggleSidebar">
+                    <span>⟨</span>
+                    <span>Thu gọn</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <div class="topbar-search">
+                        <span>🔍</span>
+                        <input id="adminSearch" type="text" placeholder="Tìm kiếm..." />
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-icon">
+                        <span>🔔</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="profile-block" id="profileBlock">
+                        <img class="avatar" src="logo.svg" alt="Admin">
+                        <div class="profile-info">
+                            <strong>Quản lý</strong>
+                            <small>admin@shop.com</small>
+                        </div>
+                        <button class="profile-toggle" id="profileToggle">▾</button>
+                        <div class="profile-dropdown hidden" id="profileDropdown">
+                            <button type="button" onclick="toggleProfileMenu();">Hồ sơ</button>
+                            <button type="button" onclick="logout();">Đăng xuất</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="admin-content">
+                <div id="customersPage" class="admin-page-section active">
+                    <div class="content-header">
+                        <div>
+                            <h1>Khách hàng</h1>
+                            <p>Danh sách người dùng và hoạt động mua hàng.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tên</th>
+                                    <th>Email</th>
+                                    <th>SĐT</th>
+                                    <th>Số đơn</th>
+                                    <th>Trạng thái</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>

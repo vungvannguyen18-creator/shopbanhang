@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm | Ăn Vặt Giá Rẻ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="product-page">
+    <header class="site-header">
+        <div class="brand-group">
+            <img class="logo" src="logo.svg" alt="Ăn Vặt Giá Rẻ logo">
+            <a class="brand" href="index.html">Ăn Vặt Giá Rẻ</a>
+        </div>
+        <nav class="header-nav">
+            <a href="index.html">Trang chủ</a>
+            <a href="account.html">Tài khoản</a>
+            <a href="order-tracking.html">Đơn hàng</a>
+        </nav>
+        <div class="search-box">
+            <input id="searchInput" type="text" placeholder="Tìm món ngon..." oninput="searchProducts()">
+        </div>
+        <div class="header-actions">
+            <button class="cart-info" onclick="openCart()">
+                <span>🛒</span>
+                <span id="cartCount">0</span>
+            </button>
+            <button class="auth-link" onclick="window.location.href='account.html'">Tài khoản</button>
+        </div>
+    </header>
+
+    <main class="product-detail-page">
+        <section id="productDetail" class="product-detail"></section>
+        <section class="product-suggestions-section">
+            <div class="section-title">
+                <h2>Gợi ý mua kèm</h2>
+                <p>Đồ ăn nhẹ hợp vị để thêm vào giỏ.</p>
+            </div>
+            <div class="suggestions-grid" id="suggestedProducts"></div>
+        </section>
+    </main>
+
+    <div id="cartModal" class="cart-modal hidden">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Giỏ hàng</h2>
+                <button onclick="closeCart()">✕</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+                <span>Tổng:</span>
+                <strong id="cartTotal">0đ</strong>
+            </div>
+            <button class="checkout-button" onclick="goToCheckout()">Thanh toán</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

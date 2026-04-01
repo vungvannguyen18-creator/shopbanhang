@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản của tôi | Ăn Vặt Giá Rẻ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="account-page">
+    <header class="site-header">
+        <div class="brand-group">
+            <img class="logo" src="logo.svg" alt="Ăn Vặt Giá Rẻ logo">
+            <a class="brand" href="index.html">Ăn Vặt Giá Rẻ</a>
+        </div>
+        <nav class="header-nav">
+            <a href="index.html">Trang chủ</a>
+            <a href="account.html">Tài khoản</a>
+            <a href="order-tracking.html">Đơn hàng</a>
+        </nav>
+        <div class="search-box">
+            <input id="searchInput" type="text" placeholder="Tìm món ngon..." oninput="searchProducts()">
+        </div>
+        <div class="header-actions">
+            <button class="cart-info" onclick="openCart()">
+                <span>🛒</span>
+                <span id="cartCount">0</span>
+            </button>
+            <button class="auth-link" onclick="logout()">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="account-page-main">
+        <section class="account-card">
+            <div class="section-title">
+                <h1>Thông tin tài khoản</h1>
+                <p>Quản lý thông tin cá nhân và theo dõi đơn hàng nhanh.</p>
+            </div>
+            <div class="account-details">
+                <div class="account-field">
+                    <span>Họ tên</span>
+                    <strong id="accountName">Khách hàng</strong>
+                </div>
+                <div class="account-field">
+                    <span>Email</span>
+                    <strong id="accountEmail">user@shop.com</strong>
+                </div>
+                <div class="account-field">
+                    <span>Số điện thoại</span>
+                    <strong id="accountPhone">Chưa có</strong>
+                </div>
+                <div class="account-field">
+                    <span>Địa chỉ mặc định</span>
+                    <strong id="accountAddress">Nhập thêm trong lúc thanh toán</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="orders-card">
+            <div class="section-title">
+                <h2>Lịch sử đơn hàng</h2>
+                <p>Xem lại đơn đã đặt và trạng thái mỗi đơn.</p>
+            </div>
+            <div id="accountOrders" class="order-history"></div>
+            <div class="account-actions">
+                <a class="auth-button" href="order-tracking.html">Xem chi tiết theo dõi đơn</a>
+                <button class="secondary-button" onclick="logout()">Đăng xuất</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="cartModal" class="cart-modal hidden">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Giỏ hàng</h2>
+                <button onclick="closeCart()">✕</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+                <span>Tổng:</span>
+                <strong id="cartTotal">0đ</strong>
+            </div>
+            <button class="checkout-button" onclick="goToCheckout()">Thanh toán</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
